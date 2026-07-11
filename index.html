@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yassine Fahem — Développeur Logiciel Java / Spring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1410;
+    --bg-panel:#111E17;
+    --bg-panel-2:#16261C;
+    --border:#223327;
+    --border-soft:#1B2A20;
+    --accent:#6DB33F;
+    --accent-bright:#9CDB5D;
+    --accent-dim:#3E5B2C;
+    --ember:#E7B65C;
+    --text:#EAF3E7;
+    --text-muted:#8FA592;
+    --text-faint:#5D7568;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(109,179,63,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(109,179,63,0.045) 1px, transparent 1px);
+    background-size:44px 44px;
+    pointer-events:none;
+    z-index:0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+
+  ::selection{ background:var(--accent); color:#0B1410; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,20,16,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .logo{
+    font-family:var(--mono); font-weight:700; font-size:16px; color:var(--accent-bright);
+    letter-spacing:0.02em;
+  }
+  .logo span{ color:var(--text-faint); }
+  .navlinks{ display:flex; gap:36px; font-family:var(--mono); font-size:13px; color:var(--text-muted); }
+  .navlinks a{ position:relative; transition:color .2s; }
+  .navlinks a:hover{ color:var(--accent-bright); }
+  .navlinks a:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; border-radius:2px; }
+  .nav-cta{
+    font-family:var(--mono); font-size:13px; color:var(--bg);
+    background:var(--accent); padding:9px 16px; border-radius:6px; font-weight:600;
+    transition:background .2s, transform .2s;
+  }
+  .nav-cta:hover{ background:var(--accent-bright); transform:translateY(-1px); }
+
+  @media (max-width: 780px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:96px 0 88px; position:relative; }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  @media (max-width: 900px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--accent);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:""; width:8px; height:8px; border-radius:50%; background:var(--accent-bright);
+    box-shadow:0 0 0 4px rgba(109,179,63,0.15);
+  }
+
+  .hero h1{
+    font-family:var(--display); font-weight:700; font-size:clamp(34px, 5vw, 54px);
+    line-height:1.08; letter-spacing:-0.01em; margin-bottom:20px;
+  }
+  .hero h1 .hl{ color:var(--accent-bright); }
+
+  .hero p.lead{
+    font-size:17px; color:var(--text-muted); max-width:480px; margin-bottom:32px;
+  }
+
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:40px; }
+  .btn{
+    font-family:var(--mono); font-size:13.5px; font-weight:600; padding:13px 22px;
+    border-radius:7px; display:inline-flex; align-items:center; gap:8px; transition:all .2s;
+    border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--accent); color:#08110C; }
+  .btn-primary:hover{ background:var(--accent-bright); transform:translateY(-2px); box-shadow:0 8px 24px rgba(109,179,63,0.25); }
+  .btn-ghost{ border-color:var(--border); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent-bright); }
+  .btn:focus-visible{ outline:2px solid var(--accent-bright); outline-offset:2px; }
+
+  .hero-meta{ display:flex; gap:26px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; color:var(--text-faint); }
+  .hero-meta span{ color:var(--text-muted); }
+
+  /* ---------- IDE / SIGNATURE ---------- */
+  .ide{
+    background:var(--bg-panel); border:1px solid var(--border); border-radius:12px;
+    overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .ide-top{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    background:var(--bg-panel-2); border-bottom:1px solid var(--border);
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; }
+  .dot.r{ background:#E06C5A; } .dot.y{ background:#E7B65C; } .dot.g{ background:var(--accent); }
+  .ide-tab{
+    margin-left:14px; font-family:var(--mono); font-size:12px; color:var(--text-muted);
+    display:flex; align-items:center; gap:6px;
+  }
+  .ide-tab::before{ content:"☕"; font-size:11px; }
+
+  .ide-body{ padding:20px 22px; font-family:var(--mono); font-size:13px; line-height:1.85; overflow-x:auto; }
+  .ln{ display:flex; }
+  .ln .no{ color:var(--text-faint); width:24px; flex-shrink:0; user-select:none; }
+  .kw{ color:var(--accent); } .an{ color:var(--ember); } .ty{ color:#8FC7E8; } .st{ color:#E7B65C; } .cm{ color:var(--text-faint); font-style:italic; } .fn{ color:var(--accent-bright); }
+
+  .cursor{ display:inline-block; width:7px; height:15px; background:var(--accent-bright); animation:blink 1s step-end infinite; vertical-align:middle; margin-left:2px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .terminal{
+    border-top:1px solid var(--border); background:#0D1712; padding:14px 22px;
+    font-family:var(--mono); font-size:12.5px; color:var(--text-muted);
+  }
+  .terminal .prompt{ color:var(--accent-bright); }
+  .terminal .ok{ color:var(--accent); }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:84px 0; border-top:1px solid var(--border-soft); position:relative; }
+  .section-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:44px; }
+  .section-tag{ font-family:var(--mono); font-size:12.5px; color:var(--accent); white-space:nowrap; }
+  .section-tag::before{ content:"// "; color:var(--text-faint); }
+  h2{ font-family:var(--display); font-size:clamp(24px,3vw,32px); font-weight:600; letter-spacing:-0.01em; }
+  .section-rule{ flex:1; height:1px; background:var(--border); }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- QUALITIES ---------- */
+  .qualities{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  @media (max-width:900px){ .qualities{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .qualities{ grid-template-columns:1fr; } }
+  .qcard{
+    background:var(--bg-panel); border:1px solid var(--border); border-radius:10px;
+    padding:22px 20px; transition:border-color .25s, transform .25s;
+  }
+  .qcard:hover{ border-color:var(--accent-dim); transform:translateY(-3px); }
+  .qcard .tag{ font-family:var(--mono); font-size:12.5px; color:var(--accent-bright); display:block; margin-bottom:10px; }
+  .qcard p{ font-size:13.5px; color:var(--text-muted); }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  @media (max-width:900px){ .skill-groups{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .skill-groups{ grid-template-columns:1fr; } }
+  .skill-group h3{
+    font-family:var(--mono); font-size:12px; color:var(--text-faint); text-transform:uppercase;
+    letter-spacing:0.08em; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border-soft);
+  }
+  .skill-list{ list-style:none; }
+  .skill-list li{
+    font-family:var(--mono); font-size:13.5px; color:var(--text); padding:7px 0;
+    display:flex; align-items:center; gap:9px;
+  }
+  .skill-list li::before{ content:"›"; color:var(--accent); font-weight:700; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ position:relative; padding-left:28px; }
+  .timeline::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--border); }
+  .titem{ position:relative; padding-bottom:44px; }
+  .titem:last-child{ padding-bottom:0; }
+  .titem::before{
+    content:""; position:absolute; left:-28px; top:5px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .titem .trole{ font-family:var(--display); font-size:18px; font-weight:600; margin-bottom:4px; }
+  .titem .tmeta{ font-family:var(--mono); font-size:12.5px; color:var(--accent); margin-bottom:12px; display:block; }
+  .titem .tmeta .company{ color:var(--text-muted); }
+  .titem p{ color:var(--text-muted); font-size:14.5px; max-width:680px; }
+  .titem .stack{ margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{
+    font-family:var(--mono); font-size:11.5px; color:var(--accent-bright);
+    background:rgba(109,179,63,0.08); border:1px solid var(--border); padding:4px 10px; border-radius:20px;
+  }
+
+  /* ---------- EDU + LANGS ---------- */
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+  @media (max-width:800px){ .two-col{ grid-template-columns:1fr; } }
+  .edu-item{ margin-bottom:22px; }
+  .edu-item .deg{ font-family:var(--display); font-size:16px; font-weight:600; }
+  .edu-item .sch{ font-family:var(--mono); font-size:12.5px; color:var(--text-muted); margin-top:4px; }
+  .edu-item .yr{ font-family:var(--mono); font-size:12px; color:var(--accent); margin-top:2px; }
+
+  .lang-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .lang-item{
+    border:1px solid var(--border); border-radius:8px; padding:14px 16px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .lang-item .name{ font-size:14px; }
+  .lang-item .lvl{ font-family:var(--mono); font-size:11px; color:var(--accent-bright); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ padding:90px 0 60px; text-align:center; }
+  footer h2{ margin-bottom:16px; }
+  footer p{ color:var(--text-muted); max-width:460px; margin:0 auto 34px; }
+  .contact-row{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:56px; }
+  .foot-bottom{
+    border-top:1px solid var(--border-soft); padding-top:26px; font-family:var(--mono);
+    font-size:12px; color:var(--text-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">{ <span>yassine</span>.fahem() }</div>
+    <div class="navlinks">
+      <a href="#qualites">qualités</a>
+      <a href="#stack">stack</a>
+      <a href="#experience">expérience</a>
+      <a href="#formation">formation</a>
+    </div>
+    <a class="nav-cta" href="mailto:yassinefahem75@gmail.com">Me contacter</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">disponible pour de nouvelles opportunités</div>
+      <h1>Développeur logiciel,<br>spécialisé <span class="hl">Java &amp; Spring</span>.</h1>
+      <p class="lead">Je conçois et développe des applications d'entreprise robustes — du modèle de données jusqu'à l'interface — avec une attention particulière portée à l'architecture et à la qualité du code.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:yassinefahem75@gmail.com">✉ Me contacter</a>
+        <a class="btn btn-ghost" href="#experience">Voir mon parcours →</a>
+      </div>
+      <div class="hero-meta">
+        <span>📍 Zarzis, Tunisie</span>
+        <span>📞 +216 93 384 981</span>
+        <span>🌍 Mobilité internationale</span>
+      </div>
+    </div>
+
+    <div class="ide reveal in">
+      <div class="ide-top">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="ide-tab">YassineFahem.java</div>
+      </div>
+      <div class="ide-body">
+        <div class="ln"><span class="no">1</span><span><span class="an">@Service</span></span></div>
+        <div class="ln"><span class="no">2</span><span><span class="kw">public class</span> <span class="fn">YassineFahem</span> <span class="kw">implements</span> <span class="ty">Developer</span> {</span></div>
+        <div class="ln"><span class="no">3</span><span>&nbsp;&nbsp;<span class="kw">private final</span> <span class="ty">String</span> role = <span class="st">"Développeur Logiciel"</span>;</span></div>
+        <div class="ln"><span class="no">4</span><span>&nbsp;&nbsp;<span class="kw">private final</span> <span class="ty">List</span>&lt;String&gt; stack = List.of(</span></div>
+        <div class="ln"><span class="no">5</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">"Java"</span>, <span class="st">"Spring"</span>, <span class="st">"Hibernate"</span>, <span class="st">"Oracle SQL"</span></div>
+        <div class="ln"><span class="no">6</span><span>&nbsp;&nbsp;);</span></div>
+        <div class="ln"><span class="no">7</span><span></span></div>
+        <div class="ln"><span class="no">8</span><span>&nbsp;&nbsp;<span class="an">@Override</span></span></div>
+        <div class="ln"><span class="no">9</span><span>&nbsp;&nbsp;<span class="kw">public</span> <span class="ty">void</span> <span class="fn">buildSolutions</span>() {</span></div>
+        <div class="ln"><span class="no">10</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// rigueur, autonomie, esprit d'équipe</span></span></div>
+        <div class="ln"><span class="no">11</span><span>&nbsp;&nbsp;}<span class="cursor"></span></span></div>
+        <div class="ln"><span class="no">12</span><span>}</span></div>
+      </div>
+      <div class="terminal">
+        <div><span class="prompt">$</span> mvn spring-boot:run</div>
+        <div><span class="ok">✓</span> Started YassineFahemApplication — ready to contribute.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="qualites">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">soft-skills</span>
+      <h2>Qualités</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="qualities">
+      <div class="qcard reveal"><span class="tag">@Rigoureux</span><p>Attention portée aux détails, du modèle de données jusqu'aux tests.</p></div>
+      <div class="qcard reveal"><span class="tag">@Autonome</span><p>Capable de prendre en charge une fonctionnalité de bout en bout.</p></div>
+      <div class="qcard reveal"><span class="tag">@EspritEquipe</span><p>À l'aise en travail collaboratif, revue de code et partage de connaissances.</p></div>
+      <div class="qcard reveal"><span class="tag">@ResolutionDeProblemes</span><p>Approche méthodique face aux bugs et aux systèmes complexes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">technical-skills</span>
+      <h2>Stack technique</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <h3>Backend</h3>
+        <ul class="skill-list">
+          <li>Java</li><li>Spring Framework</li><li>Hibernate</li><li>JavaFX</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Données</h3>
+        <ul class="skill-list">
+          <li>Oracle SQL</li><li>Bases de données</li><li>System Design</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Outils</h3>
+        <ul class="skill-list">
+          <li>Git / GitHub</li><li>Linux</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Autres langages</h3>
+        <ul class="skill-list">
+          <li>C</li><li>Python</li><li>HTML / CSS / JS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">work-history</span>
+      <h2>Expérience</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="timeline">
+      <div class="titem reveal">
+        <div class="trole">Développeur Logiciel</div>
+        <span class="tmeta">Juil. 2025 — Présent · <span class="company">Avicenne Consulting, Tunis</span></span>
+        <p>Participation au développement d'une solution desktop pour le client ARCOM, en environnement Java/Spring, depuis la conception technique des modules jusqu'à leur implémentation. Conception de fonctionnalités métier, correction de bugs, évolutions fonctionnelles et travail sur la couche de persistance avec Oracle SQL.</p>
+        <div class="stack">
+          <span class="chip">Java</span><span class="chip">Spring</span><span class="chip">Hibernate</span><span class="chip">Oracle SQL</span><span class="chip">Git</span>
+        </div>
+      </div>
+      <div class="titem reveal">
+        <div class="trole">Développeur Web</div>
+        <span class="tmeta">Sept. 2023 — Janv. 2024 · <span class="company">NG Digital Agency, Sousse</span></span>
+        <p>Développement de sites e-commerce et intégration front-end, avec un accent sur la réactivité et l'expérience utilisateur.</p>
+        <div class="stack">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap two-col">
+    <div>
+      <div class="section-head">
+        <span class="section-tag">education</span>
+        <h2>Formation</h2>
+      </div>
+      <div class="edu-item reveal">
+        <div class="deg">Licence Fondamentale en Sciences et Technologies de l'Information et de la Communication</div>
+        <div class="sch">Institut Supérieur d'Informatique et de Mathématiques de Monastir</div>
+        <div class="yr">2021</div>
+      </div>
+      <div class="edu-item reveal">
+        <div class="deg">Baccalauréat Mathématiques</div>
+        <div class="sch">Lycée Dhouiher, Zarzis, Tunisie</div>
+        <div class="yr">2016</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-head">
+        <span class="section-tag">languages</span>
+        <h2>Langues</h2>
+      </div>
+      <div class="lang-grid reveal">
+        <div class="lang-item"><span class="name">Arabe</span><span class="lvl">natif</span></div>
+        <div class="lang-item"><span class="name">Français</span><span class="lvl">courant</span></div>
+        <div class="lang-item"><span class="name">Anglais</span><span class="lvl">certif. B2</span></div>
+        <div class="lang-item"><span class="name">Allemand</span><span class="lvl">ECL B1</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="section-tag" style="display:block; margin-bottom:14px;">get-in-touch</span>
+    <h2>git commit -m "Recrutez-moi"</h2>
+    <p>Ouvert aux opportunités de développement Java / Spring, en Tunisie ou à l'international.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:yassinefahem75@gmail.com">✉ yassinefahem75@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+21693384981">📞 +216 93 384 981</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Yassine Fahem</span>
+      <span>Zarzis, Tunisie</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
